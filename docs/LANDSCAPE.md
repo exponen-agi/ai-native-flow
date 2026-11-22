@@ -84,3 +84,7 @@ Reviewed, not changed:
 - Forward-deployed engineering: monday.com launched a forward-deployed service (Q3 2026 call). The app names no such services.
 - New meeting, spreadsheet and office tools from assistant vendors are in beta; not added.
 - TubeAlfred transcripts were not used this run; primary pages answered every question.
+
+## 2026-11 (third pass, 22 Nov)
+
+No changes. Checked named tools (Granola, Lovable, v0, Linear, Zapier, Pylon, Attio, Otter, Fireflies) for renames or closures, SMB agent surveys, US Census AI data and forward-deployed engineering news; nothing new since 15 Nov was both backed by a primary source and relevant to the catalogue. Noted only: Granola still calls itself an AI notepad for meetings and added a daily "agent brief" on 11 Nov (https://granola.ai/updates), so its note holds; the Census working paper CES-WP-26-25 (April 2026) finds sales and marketing, strategy and IT are the most common AI functions, and writing, document analysis and search the leading tasks, which fits the existing notes (https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html); Salesforce's Forward Deployed Engineer Partner Network is enterprise-focused in the official announcement and the app names no such services (https://www.salesforce.com/news/stories/salesforce-launches-forward-deployed-engineer-partner-network-announcement/); v0's Team plan renamed Plus is from a third-party tracker only and does not affect its note.
