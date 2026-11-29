@@ -84,3 +84,7 @@ Reviewed, not changed:
 - Forward-deployed engineering: monday.com launched a forward-deployed service (Q3 2026 call). The app names no such services.
 - New meeting, spreadsheet and office tools from assistant vendors are in beta; not added.
 - TubeAlfred transcripts were not used this run; primary pages answered every question.
+
+## 2026-11 (third pass, 29 Nov)
+
+No changes. Checked news since 15 Nov on SMB agent surveys, forward-deployed engineering (Genesys, 5 Nov), Zendesk's AI Summit (12 Nov: its platform was renamed Outcome AI Platform, but the helpdesk is still sold as Zendesk), OpenAI Agent Builder and Evals ending 30 Nov, Jules read-only from 11 Nov, and Census working paper CES-WP-26-25 (sales and marketing is the most common AI function; information, professional services and finance lead), which fits the existing notes (https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html). The app names none of the retired products, and no listed tool was renamed or retired.
