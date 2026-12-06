@@ -490,7 +490,7 @@ const TOOL_CATEGORIES = [
     collection: 'col-api',
     when: c => writesSoftware(c),
     options: [
-      { name: 'Cursor', note: 'Editor-first, strong for small teams who want an IDE loop. Now sold as part of the X subscription, and models from other vendors are billed on top', fit: c => (['solo', 'startup'].includes(c.stage) ? 3 : 1) },
+      { name: 'Grok Build (formerly Cursor)', note: 'Editor-first, strong for small teams who want an IDE loop. Cursor was renamed Grok Build in November 2026. It is sold as part of the X subscription, and models from other vendors are billed on top', fit: c => (['solo', 'startup'].includes(c.stage) ? 3 : 1) },
       { name: 'Claude Code', note: 'Terminal and CI agent, hooks and skills for policy as code', fit: c => (['growth', 'smb'].includes(c.stage) ? 3 : 2) },
       { name: 'GitHub Copilot', note: 'Where procurement and code already live with GitHub or Microsoft', fit: c => (c.stage === 'enterprise' ? 3 : 1) },
       { name: 'OpenAI Codex', note: 'Terminal and cloud agent from another model family', fit: c => 2 },
