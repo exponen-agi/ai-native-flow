@@ -102,3 +102,7 @@ Reviewed, not changed:
 - Rocket, a smaller rival to Lovable, is closing on 31 Dec (TechCrunch). The app does not list it. Lovable is unaffected.
 - OpenAI Agent Builder and Evals were removed on 30 Nov, as noted last month. The app names neither.
 - Survey figures (EY on agent governance, Alibaba on agents in production, Paychex on HR) came through news summaries only. No industry note change.
+
+## 2026-12 (second pass, 13 Dec)
+
+No further changes. The Grok Build rename is already in this branch. Checked since 6 Dec: Census business survey (updated 3 Dec; same sector ranking, https://www.census.gov/hfp/btos/data), HubSpot buying Tofu (name and note unchanged), the Anything app builder closing (not listed), and GitHub Copilot, OpenAI Codex, Antigravity and Claude Code updates (same names). Open: cursor.com/pricing now redirects to the Grok plans page (https://grok.com/pricing), which does not say "X subscription" or how other vendors' models are billed. The Grok Build note's pricing wording may need a recheck. kb.js still lists `.cursor/rules` as an instruction file name; not confirmed either way.
