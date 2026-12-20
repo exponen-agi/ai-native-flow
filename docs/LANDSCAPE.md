@@ -88,3 +88,32 @@ Reviewed, not changed:
 ## 2026-11 (third pass, 29 Nov)
 
 No changes. Checked news since 15 Nov on SMB agent surveys, forward-deployed engineering (Genesys, 5 Nov), Zendesk's AI Summit (12 Nov: its platform was renamed Outcome AI Platform, but the helpdesk is still sold as Zendesk), OpenAI Agent Builder and Evals ending 30 Nov, Jules read-only from 11 Nov, and Census working paper CES-WP-26-25 (sales and marketing is the most common AI function; information, professional services and finance lead), which fits the existing notes (https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html). The app names none of the retired products, and no listed tool was renamed or retired.
+
+## 2026-12 (6 Dec)
+
+Reviewed (29 Nov to 6 Dec): coding-agent renames, tools the app names (support desks, CRMs, prototyping, meeting capture), forward-deployed engineering news, small-business and enterprise agent surveys.
+
+Changed:
+- Coding agents: "Cursor" is now listed as "Grok Build (formerly Cursor)". On 30 Nov 2026 the vendor renamed the Cursor desktop app Grok Build. The editor, agent sessions and models from other vendors keep working as before. The old name stays in brackets so people who know it can still find it. Sources: https://grok.com/news/cursor-is-now-grok-build, https://cursor.com/
+
+Reviewed, not changed:
+- Grok Bot (the same vendor's assistant for office work, with small-business connectors from 2 Dec) is new. The app does not name it, and adding a single vendor's new product would not be neutral. Not added.
+- Zendesk's CEO said AI handles a large share of its own support and that it is hiring more forward-deployed engineers (Fortune, 30 Nov; interview, not a primary filing). The Zendesk note still holds.
+- Rocket, a smaller rival to Lovable, is closing on 31 Dec (TechCrunch). The app does not list it. Lovable is unaffected.
+- OpenAI Agent Builder and Evals were removed on 30 Nov, as noted last month. The app names neither.
+- Survey figures (EY on agent governance, Alibaba on agents in production, Paychex on HR) came through news summaries only. No industry note change.
+
+## 2026-12 (second pass, 13 Dec)
+
+No further changes. The Grok Build rename is already in this branch. Checked since 6 Dec: Census business survey (updated 3 Dec; same sector ranking, https://www.census.gov/hfp/btos/data), HubSpot buying Tofu (name and note unchanged), the Anything app builder closing (not listed), and GitHub Copilot, OpenAI Codex, Antigravity and Claude Code updates (same names). Open: cursor.com/pricing now redirects to the Grok plans page (https://grok.com/pricing), which does not say "X subscription" or how other vendors' models are billed. The Grok Build note's pricing wording may need a recheck. kb.js still lists `.cursor/rules` as an instruction file name; not confirmed either way.
+
+## 2026-12 (third pass, 20 Dec)
+
+Changed:
+- Grok Build note: settled the pricing question from the 13 Dec pass. cursor.com/pricing now opens the Grok plans page, which lists Grok Build inside the Grok plans and no longer says "X subscription" or that other vendors' models cost extra. The vendor's announcement says models from other vendors keep working. The note now says only that, in plain words ("IDE loop" removed), and no longer carries a date, since the plan output should not contain dates. Sources: https://cursor.com/pricing, https://grok.com/news/cursor-is-now-grok-build
+
+Reviewed, not changed:
+- Gemini in Google Workspace: from 9 Dec Google is gradually adding a Gemini agent that does multi-step work across Gmail, Docs, Sheets and Drive to Business plans. The name and the note still hold. Worth a short note once the rollout is complete. Source: https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace
+- GitHub Copilot retired some underlying models on 14 Dec; product name unchanged. Zapier opened a public beta of agent-built Zaps on 1 Dec (secondary source only); name unchanged.
+- Forward-deployed engineering: IBM and Microsoft announced a joint offer for regulated industries on 10 Nov (secondary coverage only). The app names no such services.
+- Small-business adoption: no new primary figures beyond the Federal Reserve 2026 Report on Employer Firms and Census data already reviewed. No industry note change.
