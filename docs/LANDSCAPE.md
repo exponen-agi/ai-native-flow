@@ -106,3 +106,14 @@ Reviewed, not changed:
 ## 2026-12 (second pass, 13 Dec)
 
 No further changes. The Grok Build rename is already in this branch. Checked since 6 Dec: Census business survey (updated 3 Dec; same sector ranking, https://www.census.gov/hfp/btos/data), HubSpot buying Tofu (name and note unchanged), the Anything app builder closing (not listed), and GitHub Copilot, OpenAI Codex, Antigravity and Claude Code updates (same names). Open: cursor.com/pricing now redirects to the Grok plans page (https://grok.com/pricing), which does not say "X subscription" or how other vendors' models are billed. The Grok Build note's pricing wording may need a recheck. kb.js still lists `.cursor/rules` as an instruction file name; not confirmed either way.
+
+## 2026-12 (third pass, 20 Dec)
+
+Changed:
+- Grok Build note: settled the pricing question from the 13 Dec pass. cursor.com/pricing now opens the Grok plans page, which lists Grok Build inside the Grok plans and no longer says "X subscription" or that other vendors' models cost extra. The vendor's announcement says models from other vendors keep working. The note now says only that, in plain words ("IDE loop" removed), and no longer carries a date, since the plan output should not contain dates. Sources: https://cursor.com/pricing, https://grok.com/news/cursor-is-now-grok-build
+
+Reviewed, not changed:
+- Gemini in Google Workspace: from 9 Dec Google is gradually adding a Gemini agent that does multi-step work across Gmail, Docs, Sheets and Drive to Business plans. The name and the note still hold. Worth a short note once the rollout is complete. Source: https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace
+- GitHub Copilot retired some underlying models on 14 Dec; product name unchanged. Zapier opened a public beta of agent-built Zaps on 1 Dec (secondary source only); name unchanged.
+- Forward-deployed engineering: IBM and Microsoft announced a joint offer for regulated industries on 10 Nov (secondary coverage only). The app names no such services.
+- Small-business adoption: no new primary figures beyond the Federal Reserve 2026 Report on Employer Firms and Census data already reviewed. No industry note change.
