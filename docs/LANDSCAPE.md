@@ -117,3 +117,22 @@ Reviewed, not changed:
 - GitHub Copilot retired some underlying models on 14 Dec; product name unchanged. Zapier opened a public beta of agent-built Zaps on 1 Dec (secondary source only); name unchanged.
 - Forward-deployed engineering: IBM and Microsoft announced a joint offer for regulated industries on 10 Nov (secondary coverage only). The app names no such services.
 - Small-business adoption: no new primary figures beyond the Federal Reserve 2026 Report on Employer Firms and Census data already reviewed. No industry note change.
+
+## 2026-12 (fourth pass, 27 Dec)
+
+Reviewed: news since 20 Dec on coding agents, support desks, CRMs and other tools the app lists, small-business surveys published this month (Salesforce, AWS, Gusto), home-services earnings and surveys, forward-deployed engineering.
+
+Changed:
+- New industry: "Home services and trades" (key `home-services`). Plumbers, electricians, cleaners and repair firms had no fitting option. Jobber's survey of 1,050 US owners (December 2025) found about half already use AI day to day, mostly for quotes, invoices and customer messages. ServiceTitan reported about 500 contractor locations on its AI product at the end of October 2026 and raised its January 2027 target from 700 to nearly 800. Both companies sell software to this sector. Sources: https://www.getjobber.com/home-service-trends-report/, https://www.fool.com/earnings/call-transcripts/2026/12/04/servicetitan-ttan-q3-2027-earnings-call-transcript/
+- Grok Build note: corrects the 20 Dec pass, which said the plans page no longer mentions extra cost for other vendors' models. It does, in the small print on the Premium, Super and Ultra plans: "Third-party models in Grok Build are billed separately". The note now says so. Source: https://grok.com/pricing (read the full page: the plan cards are missing from some text extracts)
+
+Reviewed, not changed:
+- `.cursor/rules` in kb.js: settled. Grok Build still reads that folder (`.mdc` files) and also AGENTS.md. Source: https://docs.grok.com/build/agents-window/rules
+- PostHog reported an attack on 6 to 8 Dec. It says fewer than 0.5% of organisations were affected, access is closed, and it found no sign that analytics data was downloaded. A past incident is not a change in what the tool does, so the note stays. Source: https://posthog.com/blog/posthog-attack-dec-2026
+- Gemini agent in Google Workspace: still rolling out through January 2027 (secondary sources). Recheck next month.
+- Salesforce survey (8 Dec, 3,100 leaders of firms up to 300 people): customer service and advertising lead AI use. No industry breakdown, and Salesforce sells agents. Fits the existing notes. Source: https://www.salesforce.com/news/stories/smb-ai-trends/
+- Gusto survey (Aug to Sep 2026, 1,731 owners of firms up to 25 people): professional services lead, and content, emails and bookkeeping are common uses. Fits the existing notes. Source: https://gusto.com/resources/gusto-insights/smb-ai-use-2026
+- AWS small-business survey (Dec): secondary coverage only.
+- Jules shuts down on 31 Dec and Zapier Agents is now "AI by Zapier" (secondary source). The app names neither.
+- Forward-deployed engineering: nothing new from a primary source, and the app names no such services.
+- TubeAlfred: one search for this month's videos found courses and opinion, no primary evidence. No transcripts used.
