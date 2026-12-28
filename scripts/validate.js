@@ -113,6 +113,9 @@ try {
   check(picks(startup)['agent-ide'] === 'OpenAI Codex, Claude Code, Replit or Antigravity', 'Coding tools must be named together: ' + picks(startup)['agent-ide']);
   check(picks(salon).warehouse === 'A shared spreadsheet', 'No-code plan needs a simple data store');
 
+  // 7. The Risks tab promises one safeguard per risk
+  [salon, startup].forEach(bp => check(bp.risks.every(r => r.guardrail), 'A risk has no safeguard'));
+
   console.log('[PASS] Blueprint engine, measurement, value simulator and risk simulations passed.');
 } catch (err) {
   console.error('[ERROR] Engine validation failed:', err);
