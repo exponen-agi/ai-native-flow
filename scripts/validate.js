@@ -92,7 +92,28 @@ try {
     }
   }
 
-  console.log('[PASS] Blueprint engine, measurement, and risk simulations passed.');
+  // 4. Value simulator: more input never lowers value, zero stays zero, losses are not hidden
+  const check = (ok, what) => { if (!ok) throw new Error(what); };
+  const small = { budget: 'under200' }, big = { budget: 'over10k' };
+  const roi = ctx.computeRoi(small, 5, 37, 1);
+  check(roi.annualHrs === 250 && roi.annualDollars === 9250, 'ROI arithmetic is wrong');
+  check(Math.abs(roi.multiple - 9250 / 1800) < 1e-9, 'ROI multiple is wrong');
+  check(ctx.computeRoi(small, 5, 37, 0).annualDollars === 0, 'Zero hours must save nothing');
+  check(/Costs more/.test(ctx.computeRoi(big, 5, 37, 1).roiLabel), 'A loss must be shown as a loss');
+
+  // 5. A small service business with nobody technical gets no code tools, and a real team size
+  const salon = ctx.buildFullBlueprint({ org: 'smb-small', stage: 'smb', journey: 'established', industry: 'personal-care', domain: 'services', goal: 'ops-cost', engineers: 'none', budget: 'under200', constraints: [] });
+  ['tool-source-control', 'tool-agent-ide', 'tool-ci', 'implementer', 'branch-protection'].forEach(id =>
+    check(!salon.index.has(id), `Code step ${id} in a plan with nobody technical`));
+  check(ctx.computeOutcomeScorecard(salon).teamSize === 5, 'Team size must not come from technical headcount alone');
+
+  // 6. Solo and startup plans name several coding tools; a no-code plan gets a spreadsheet
+  const picks = bp => Object.fromEntries(bp.views.stack.picks.map(p => [p.category.id, p.best.name]));
+  const startup = ctx.buildFullBlueprint({ org: 'startup-seed', stage: 'startup', journey: 'product-fit', industry: 'software', domain: 'saas', goal: 'ship-faster', engineers: 'small', budget: 'to2k', constraints: ['regulated'] });
+  check(picks(startup)['agent-ide'] === 'OpenAI Codex, Claude Code, Replit or Antigravity', 'Coding tools must be named together: ' + picks(startup)['agent-ide']);
+  check(picks(salon).warehouse === 'A shared spreadsheet', 'No-code plan needs a simple data store');
+
+  console.log('[PASS] Blueprint engine, measurement, value simulator and risk simulations passed.');
 } catch (err) {
   console.error('[ERROR] Engine validation failed:', err);
   process.exit(1);

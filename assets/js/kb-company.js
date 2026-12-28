@@ -489,14 +489,17 @@ const TOOL_CATEGORIES = [
     emits: 'Session traces, token spend, tool calls. The raw material for improving the agents themselves.',
     collection: 'col-api',
     when: c => writesSoftware(c),
+    /* Options that tie for first are all named, rather than letting list order pick one. */
+    nameTies: true,
     options: [
-      { name: 'Cursor', note: 'Editor-first, strong for small teams who want an IDE loop. Now sold as part of the X subscription, and models from other vendors are billed on top', fit: c => (['solo', 'startup'].includes(c.stage) ? 3 : 1) },
-      { name: 'Claude Code', note: 'Terminal and CI agent, hooks and skills for policy as code', fit: c => (['growth', 'smb'].includes(c.stage) ? 3 : 2) },
+      { name: 'Grok Build (formerly Cursor)', note: 'A code editor with a built-in agent, good for small teams who like to watch and steer each change. Now sold as part of the Grok plans. It still works with models from other vendors, but those are billed separately', fit: c => 1 },
+      { name: 'OpenAI Codex', note: 'Terminal and cloud agent from another model family', fit: c => (['solo', 'startup'].includes(c.stage) ? 4 : 2) },
+      { name: 'Claude Code', note: 'Terminal and CI agent, hooks and skills for policy as code', fit: c => (['solo', 'startup'].includes(c.stage) ? 4 : ['growth', 'smb'].includes(c.stage) ? 3 : 2) },
+      { name: 'Replit', note: 'Describe an app in plain words and it builds and hosts it in the browser. Good when nobody on the team writes code', fit: c => (['solo', 'startup'].includes(c.stage) ? 4 : 1) },
       { name: 'GitHub Copilot', note: 'Where procurement and code already live with GitHub or Microsoft', fit: c => (c.stage === 'enterprise' ? 3 : 1) },
-      { name: 'OpenAI Codex', note: 'Terminal and cloud agent from another model family', fit: c => 2 },
       { name: 'Antigravity CLI', note: 'Google\'s terminal agent. It replaced the free Gemini CLI for individual users in June 2026, and suits teams already on Google Cloud', fit: c => 1 },
       { name: 'OpenCode', note: 'Open source, model-agnostic, self-hostable', fit: c => (has(c, 'regulated') ? 3 : 0) },
-      { name: 'Antigravity', note: 'Google\'s agent-first code editor, newer and moving fast', fit: c => 1 }
+      { name: 'Antigravity', note: 'Google\'s app for building software with agents, on desktop, web and phone. Newer and moving fast', fit: c => (['solo', 'startup'].includes(c.stage) ? 4 : 1) }
     ]
   },
   {
@@ -621,7 +624,14 @@ const TOOL_CATEGORIES = [
     role: 'One place structured metrics and indexed text live together, so a question can be answered across sources.',
     emits: 'The queryable record itself.',
     collection: null,
+    /* The same slot where nobody writes software. */
+    noCode: {
+      label: 'One place for your data',
+      role: 'One shared place for the numbers and notes you look at every week, so a question can be answered without asking around.',
+      emits: 'The lists and numbers themselves.'
+    },
     options: [
+      { name: 'A shared spreadsheet', note: 'Google Sheets or Excel. Enough for bookings, customers and weekly numbers, and most people already know how to use it', fit: c => (!writesSoftware(c) && c.stage !== 'enterprise' ? 4 : 0) },
       { name: 'Postgres', note: 'Enough for most companies below serious scale, and you probably run one already', fit: c => (budget(c) <= 2 ? 3 : 2) },
       { name: 'BigQuery', note: 'Serverless, pay per query, easy scheduled loads', fit: c => (budget(c) >= 3 ? 3 : 1) },
       { name: 'Snowflake or Databricks', note: 'Where a data team and governance requirements already exist', fit: c => (c.stage === 'enterprise' ? 3 : 0) },

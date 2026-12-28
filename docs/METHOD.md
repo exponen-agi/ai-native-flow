@@ -88,8 +88,8 @@ set of answers into one of three tracks (`planTrack` in `assets/js/kb.js`):
   capturing conversations and testing assumptions, the measures are evidence and learning speed,
   and tools that need a live product (support desk, product analytics, billing, monitoring, a
   build pipeline) are held back.
-- **Operations** — the business runs operations rather than selling software, or is a small
-  business with nobody technical. The rollout talks about written procedures and exceptions, the
+- **Operations** — the business runs operations rather than selling software, or has
+  nobody technical and is a small business or sells services delivered by people. The rollout talks about written procedures and exceptions, the
   measures are hours and cost per procedure, and the repository, coding agents and pipeline drop
   out of the stack.
 - **Product** — everything else: the delivery lifecycle as drawn.
@@ -184,6 +184,21 @@ Leading indicators move in weeks and say the change took. Lagging ones settle ov
 it was worth it. Every metric offered here already exists in a system the company owns: git
 timestamps, pull request metadata, the CI system, the incident tracker, the usage export. Nothing
 requires new instrumentation, because a measurement plan that needs a project never runs.
+
+### The value simulator
+
+`computeRoi` in `assets/js/engine.js` multiplies people, hours saved and cost per hour over 50 weeks,
+and compares that with a typical tool spend inside the chosen budget band. Payback is the weeks of
+savings needed to cover a year of tools. A plan that costs more than it saves says so.
+
+The three starting numbers are guesses the reader is told to replace. With nobody technical they are
+kept low: about 25 hours a month for the whole business, the figure Playlist reports for salons,
+studios and gyms using its AI front desk (a vendor's own estimate), at $37 an hour, the US cost of an
+office worker ($36.95, Bureau of Labor Statistics, September 2026). With a technical team they
+are 4 hours a week each, the low end of what DX found across 500+ engineering organisations (4 to 6
+hours, self-reported, second quarter of 2026), at $75 an hour, the US cost of professional staff
+($74.74, same Bureau of Labor Statistics release). Speed and quality gains are described in words
+only, because no source gives a figure that would hold for every business.
 
 ## Sources
 

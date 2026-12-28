@@ -42,13 +42,16 @@ const eng = c => ({ none: 0, solo: 1, small: 4, large: 15 })[c.engineers];
 const budget = c => ({ under200: 1, to2k: 2, to10k: 3, over10k: 4 })[c.budget];
 const has = (c, k) => (c.constraints || []).includes(k);
 const uiHeavy = c => ['saas', 'mobile', 'ecommerce'].includes(c.domain);
-/* An operations-led business with nobody technical does not need a repository, a coding
+/* Operations-led: the business runs operations, or has nobody technical and is small or
+   sells people's services. With nobody technical it does not need a repository, a coding
    agent or a build pipeline; its AI work runs through connectors and written procedures. */
-const writesSoftware = c => eng(c) > 0 || c.domain !== 'internal-ops';
+const opsLed = c => c.domain === 'internal-ops'
+  || (eng(c) === 0 && (c.stage === 'smb' || c.domain === 'services'));
+const writesSoftware = c => eng(c) > 0 || !opsLed(c);
 /* Which kind of plan this is, for wording that has to change with it: exploring before a
    product exists, running the business itself, or building and shipping a product. */
 const planTrack = c => (preProduct(c) ? 'explore'
-  : c.domain === 'internal-ops' || (eng(c) === 0 && c.stage === 'smb') ? 'ops' : 'product');
+  : opsLed(c) ? 'ops' : 'product');
 
 /* kind: ai | human | gate | system | artifact
    after: upstream node ids. Dropped nodes are bridged, so the chain never breaks.
@@ -165,6 +168,7 @@ const NODES = [
   {
     id: 'implementer', lane: 'build', kind: 'ai', title: 'Implementer',
     subtitle: 'one accepted plan, one pass',
+    when: c => writesSoftware(c),
     after: ['orchestrator', 'delivery-partner', 'plan-agent'],
     purpose: 'Executes the accepted plan, updating plan.md in the same commit wherever reality forces a departure from it.',
     why: 'With a solid plan the implementation is usually a single pass. When it is not, the plan was the problem.',
@@ -174,6 +178,7 @@ const NODES = [
   {
     id: 'test-first', lane: 'build', kind: 'ai', title: 'Failing test first',
     subtitle: 'for every bug, before the fix',
+    when: c => writesSoftware(c),
     after: ['implementer'],
     purpose: 'Reproduces the bug as a test, confirms it fails for the stated reason, and commits that test before any fix is written.',
     why: 'A test that existed before the fix, and that the agent could not rewrite, is the only durable proof the bug is gone.',
@@ -215,6 +220,13 @@ const NODES = [
   {
     id: 'feedback-loop', lane: 'verify', kind: 'system', title: 'Self-check harness',
     subtitle: 'one command to build, test, lint',
+    /* What the same step means where nobody writes software. */
+    noCode: {
+      title: 'Self-check list', subtitle: 'the AI checks its own work first',
+      purpose: 'A short written list of what a correct result looks like, with one good example, so the AI can check its own work and fix mistakes before you see them.',
+      why: 'Without it, every AI result lands on a person to check, and that person becomes the bottleneck. It takes an afternoon to write.',
+      prompt: 'Here is a task we repeat and one example done well. Write a checklist of up to ten yes-or-no checks that a correct result must pass. Then check your own draft against it, fix what fails, and list anything you are not sure about for a person to decide.'
+    },
     after: ['implementer', 'test-first', 'parallel-fleet', 'ops-agent'],
     purpose: 'One command each for build, test and lint, with a healthy output example in the agent instructions file, so a session can verify itself and fix its own mistakes before you see them.',
     why: 'This is the highest-leverage thing on the whole board and the cheapest to build. Without it, every agent output lands on a human, and that human is the bottleneck.',
@@ -306,6 +318,7 @@ const NODES = [
   {
     id: 'branch-protection', lane: 'ship', kind: 'gate', title: 'Branch protection',
     subtitle: 'the agent that wrote it cannot approve it',
+    when: c => writesSoftware(c),
     after: ['code-owner', 'review-bugs'],
     purpose: 'Everything an agent produces arrives as a pull request. No direct path to the default branch, for any identity.',
     why: 'Separation of duties survives intact, and it is the control every auditor asks about first. It is also a single settings page.',
