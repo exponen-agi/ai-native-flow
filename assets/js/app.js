@@ -615,16 +615,16 @@ function renderRisks(b) {
     // Card 4: Blueprint Mitigation
     const c4 = el('div', 'm-card');
     const t4 = el('div', 'm-card-top');
-    const v4 = el('div', 'm-kpi-val', '100%');
-    const d4 = el('span', 'm-denom', 'covered');
+    const v4 = el('div', 'm-kpi-val', String(sc.total));
+    const d4 = el('span', 'm-denom', sc.total === 1 ? 'safeguard' : 'safeguards');
     v4.appendChild(document.createTextNode(' '));
     v4.appendChild(d4);
-    const p4 = el('span', 'm-status-pill pill-auto', 'Shield Active');
+    const p4 = el('span', 'm-status-pill pill-auto', 'One per risk');
     t4.appendChild(v4);
     t4.appendChild(p4);
     c4.appendChild(t4);
     c4.appendChild(el('div', 'm-stat-title', 'Blueprint Safeguards'));
-    c4.appendChild(el('div', 'm-stat-desc', 'Every failure mode is mapped to a specific artifact, hook, or gate.'));
+    c4.appendChild(el('div', 'm-stat-desc', 'Each risk below comes with a step to guard against it. It only helps once that step is in place.'));
     scMount.appendChild(c4);
   }
 

@@ -145,3 +145,4 @@ Reviewed, not changed:
 - Value simulator and recommendations checked at the owner's request, and several faults fixed. See the pull request, and "The value simulator" in METHOD.md for where the starting numbers come from.
 - Measure tab: the speed and mistake-reduction figures had no source and are now described in words. Businesses with technical staff start at 4 hours saved per person per week. Source: https://newsletter.getdx.com/p/the-state-of-ai-impact-in-engineering
 - Data storage: small businesses with nobody technical are now pointed to a shared spreadsheet instead of Postgres.
+- Risks tab: descriptions that used unsourced figures ("80%+", "60%+", "thousands of dollars") now use plain words, and the "100% covered" card counts the safeguards instead.
