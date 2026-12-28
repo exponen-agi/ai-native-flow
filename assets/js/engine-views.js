@@ -371,6 +371,7 @@ function phaseWording(p, c, track, focus, position) {
    stays generic; only the copy handed to the views is rewritten. */
 const LOCAL_FIELDS = ['title', 'subtitle', 'purpose', 'why', 'responsibility', 'enforces', 'role', 'emits'];
 function localizeNode(n, c) {
+  if (n.noCode && !writesSoftware(c)) n = { ...n, ...n.noCode };
   const out = { ...n };
   LOCAL_FIELDS.forEach(f => { if (typeof n[f] === 'string') out[f] = localize(n[f], c); });
   if (typeof n.prompt === 'string') out.prompt = promptContext(c) + ' ' + localize(n.prompt, c);

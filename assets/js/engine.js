@@ -385,7 +385,10 @@ function computeOutcomeScorecard(b) {
   const c = b.answers || {};
   const tier = b.tier || 1;
   const e = typeof eng === 'function' ? eng(c) : 4;
-  const teamSize = e >= 15 ? 25 : e >= 4 ? 7 : e >= 1 ? 2 : 1;
+  /* Who the savings are counted over: the technical team or, with nobody technical, the
+     first small group to use it. Never more people than the business has. */
+  const techTeam = e >= 15 ? 25 : e >= 4 ? 7 : e >= 1 ? 2 : 5;
+  const teamSize = Math.min(techTeam, c.org === 'solo' ? 1 : c.org === 'startup-early' ? 10 : Infinity);
   const counts = b.counts || { ai: 12, human: 5, gate: 6, tool: 4 };
   const aiSteps = counts.ai || 8;
   const totalNodes = Math.max(1, (counts.ai || 0) + (counts.human || 0) + (counts.gate || 0));
@@ -407,11 +410,12 @@ function computeOutcomeScorecard(b) {
   const reworkDrop = tier === 1 ? '40%' : tier === 2 ? '55%' : tier === 3 ? '70%' : '82%';
 
   // 4. Hours Saved & Financial Leverage
-  const hrsPerPerson = tier === 1 ? 8 : tier === 2 ? 12 : tier === 3 ? 16 : 20;
+  // With nobody technical the start is a front desk or back office: about 25 hours a month
+  // for the whole business, at the cost of an office worker. Sources: docs/METHOD.md.
+  const hrsPerPerson = e === 0 ? (c.org === 'solo' ? 6 : 1) : tier === 1 ? 8 : tier === 2 ? 12 : tier === 3 ? 16 : 20;
+  const hourlyRate = e === 0 ? 37 : 75;
   const totalWeeklyHrs = hrsPerPerson * teamSize;
-  const annualHrs = totalWeeklyHrs * 50;
-  const annualDollars = annualHrs * 75;
-  const paybackWeeks = tier === 1 ? '2.5 wks' : tier === 2 ? '3.5 wks' : tier === 3 ? '5.0 wks' : '6.5 wks';
+  const { annualHrs, annualDollars } = computeRoi(c, teamSize, hourlyRate, hrsPerPerson);
 
   return {
     flowScore,
@@ -421,10 +425,27 @@ function computeOutcomeScorecard(b) {
     reworkDrop,
     hrsPerPerson,
     teamSize,
+    hourlyRate,
     totalWeeklyHrs,
     annualHrs,
-    annualDollarsFormatted: '$' + annualDollars.toLocaleString(),
-    paybackWeeks
+    annualDollarsFormatted: '$' + annualDollars.toLocaleString()
+  };
+}
+
+/* The value simulator's arithmetic. Tool spend is a typical figure inside the budget band
+   chosen in the form. Payback is how many weeks of savings cover a year of tools. */
+const TOOL_SPEND = { 1: 150, 2: 800, 3: 3500, 4: 12000 };
+function computeRoi(c, team, rate, hours) {
+  const monthlySpend = TOOL_SPEND[budget(c)] || TOOL_SPEND[2];
+  const annualHrs = Math.round(team * hours * 50);
+  const annualDollars = Math.round(annualHrs * rate);
+  const multiple = annualDollars / (monthlySpend * 12);
+  return {
+    monthlySpend, annualHrs, annualDollars, multiple,
+    paybackLabel: multiple >= 1 ? (52 / multiple).toFixed(1) + ' wks' : 'Over a year',
+    roiLabel: multiple >= 1
+      ? `Projected ${multiple >= 10 ? Math.round(multiple) : multiple.toFixed(1)}x return on tool cost`
+      : 'Costs more than it saves at these numbers'
   };
 }
 
@@ -432,6 +453,13 @@ const RISK_LIBRARY = [
   {
     id: 'subscription',
     title: 'Buying seats and calling it adoption',
+    /* The same trap where nobody writes software. */
+    noCode: {
+      impact: 'You pay every month, but the calls, bookings and paperwork still wait for the same people.',
+      trap: 'Giving everyone an AI subscription without changing how any one task is done.',
+      guardrail: 'Pick one repeated task, write down how it is done, and name one person who owns it before buying more seats.',
+      body: 'A subscription changes nothing until one task is done differently. Spend the first month on a single repeated task with a written procedure and one owner. None of that needs a bigger plan.'
+    },
     severity: 'high',
     category: 'velocity',
     categoryLabel: 'Adoption & Velocity',
@@ -458,6 +486,12 @@ const RISK_LIBRARY = [
   {
     id: 'no-verify',
     title: 'Autonomy without a self-check',
+    noCode: {
+      impact: 'Wrong prices, dates or promises reach customers, and staff lose the time they saved putting them right.',
+      trap: 'Letting AI send messages or change bookings before anyone has written down what a correct result looks like.',
+      guardrail: 'Write a short checklist for each task. The AI checks its work against it, and a person approves until the results are steady.',
+      body: 'Letting AI act on its own before it can check its own work just moves the mistakes in front of your customers. Write the checklist first. It takes an afternoon.'
+    },
     severity: 'critical',
     category: 'quality',
     categoryLabel: 'Quality & Verification',
@@ -531,7 +565,7 @@ const RISK_LIBRARY = [
     trap: 'Founders shipping AI-generated code directly to customers without an accountable technical architect verifying security and resilience.',
     guardrail: 'Retain a fractional senior engineer dedicated strictly to plan-stage architectural review and release-gate approval.',
     body: 'Agents will produce something that works and cannot be operated, secured or recovered. Retain a few hours a month of senior review and spend all of it at the plan and release gates.',
-    when: c => eng(c) === 0
+    when: c => eng(c) === 0 && writesSoftware(c)
   },
   {
     id: 'regulated-evidence',
@@ -632,6 +666,7 @@ RISK_LIBRARY.push(
 function buildRisks(c, tier) {
   return RISK_LIBRARY.filter(r => r.when(c, tier)).map(r => ({
     ...r,
+    ...(r.noCode && !writesSoftware(c) ? r.noCode : {}),
     triggerText: typeof r.trigger === 'function' ? r.trigger(c, tier) : (r.trigger || 'Universal operational baseline'),
     severityVal: typeof r.severity === 'function' ? r.severity(c, tier) : (r.severity || 'high')
   }));

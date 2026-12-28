@@ -146,6 +146,7 @@
               <option value="consumer">Consumer brands and direct-to-consumer</option>
               <option value="hospitality">Food, hospitality and travel</option>
               <option value="home-services">Home services and trades (plumbing, electrical, cleaning, repairs)</option>
+              <option value="personal-care">Beauty, fitness and personal care (salons, barbers, spas, gyms)</option>
               <option value="media">Media, entertainment and gaming</option>
               <option value="marketing">Marketing, advertising and creative agencies</option>
             </optgroup>
@@ -463,7 +464,7 @@
       <div class="m-calc-header">
         <div>
           <h3>Plan Outcome &amp; Value Simulator</h3>
-          <p class="m-calc-sub">Simulate capacity returned and business impact based on your team size and task overhead.</p>
+          <p class="m-calc-sub">These are starting guesses, not a promise. Put in your own numbers. Tool cost is taken from the budget you chose.</p>
         </div>
         <div class="m-calc-roi" id="calc-roi-tag">Projected ROI: High Leverage</div>
       </div>
@@ -474,12 +475,12 @@
             <input type="number" id="calc-team-size" class="m-input" min="1" max="500" value="5">
           </label>
           <label class="m-field">
-            <span class="m-lbl">Average hourly rate ($)</span>
-            <input type="number" id="calc-hourly-rate" class="m-input" min="20" max="400" step="5" value="75">
+            <span class="m-lbl">Average cost per hour ($)</span>
+            <input type="number" id="calc-hourly-rate" class="m-input" min="1" max="400" step="1" value="75">
           </label>
           <label class="m-field">
-            <span class="m-lbl">Routine task hours / person / week</span>
-            <input type="number" id="calc-task-hours" class="m-input" min="2" max="30" value="12">
+            <span class="m-lbl">Hours saved / person / week</span>
+            <input type="number" id="calc-task-hours" class="m-input" min="0" max="30" value="12">
           </label>
         </div>
         <div class="m-calc-stats">
@@ -490,13 +491,13 @@
           </div>
           <div class="m-stat-card is-primary">
             <span class="m-stat-val" id="calc-annual-dollars">$234,000</span>
-            <span class="m-stat-title">Annual capacity unlocked</span>
-            <span class="m-stat-desc">High-leverage strategic work</span>
+            <span class="m-stat-title">Value of that time / year</span>
+            <span class="m-stat-desc">Before the cost of tools</span>
           </div>
           <div class="m-stat-card">
             <span class="m-stat-val" id="calc-payback-weeks">3.5 wks</span>
             <span class="m-stat-title">Estimated payback</span>
-            <span class="m-stat-desc">Based on monthly tool spend</span>
+            <span class="m-stat-desc" id="calc-payback-note">Based on monthly tool spend</span>
           </div>
         </div>
       </div>
