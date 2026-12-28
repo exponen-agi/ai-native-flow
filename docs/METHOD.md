@@ -194,8 +194,11 @@ savings needed to cover a year of tools. A plan that costs more than it saves sa
 The three starting numbers are guesses the reader is told to replace. With nobody technical they are
 kept low: about 25 hours a month for the whole business, the figure Playlist reports for salons,
 studios and gyms using its AI front desk (a vendor's own estimate), at $37 an hour, the US cost of an
-office worker ($36.95, Bureau of Labor Statistics, September 2026). With a technical team the hours
-come from the plan level and the rate is $75; those are rules of thumb without a source.
+office worker ($36.95, Bureau of Labor Statistics, September 2026). With a technical team they
+are 4 hours a week each, the low end of what DX found across 500+ engineering organisations (4 to 6
+hours, self-reported, second quarter of 2026), at $75 an hour, the US cost of professional staff
+($74.74, same Bureau of Labor Statistics release). Speed and quality gains are described in words
+only, because no source gives a figure that would hold for every business.
 
 ## Sources
 

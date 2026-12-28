@@ -402,17 +402,11 @@ function computeOutcomeScorecard(b) {
   const flowScore = Math.min(96, Math.max(52, tierBase + autoBonus + toolBonus + govPenalty));
   const grade = flowScore >= 85 ? 'High Autonomy' : flowScore >= 72 ? 'Balanced Flow' : 'Foundational';
 
-  // 2. Velocity Acceleration
-  const velMult = tier === 1 ? '1.8x' : tier === 2 ? '2.8x' : tier === 3 ? '4.2x' : '5.8x';
-  const cycleDrop = tier === 1 ? '45%' : tier === 2 ? '60%' : tier === 3 ? '72%' : '80%';
-
-  // 3. Expected Defect / Rework Shield
-  const reworkDrop = tier === 1 ? '40%' : tier === 2 ? '55%' : tier === 3 ? '70%' : '82%';
-
-  // 4. Hours Saved & Financial Leverage
-  // With nobody technical the start is a front desk or back office: about 25 hours a month
-  // for the whole business, at the cost of an office worker. Sources: docs/METHOD.md.
-  const hrsPerPerson = e === 0 ? (c.org === 'solo' ? 6 : 1) : tier === 1 ? 8 : tier === 2 ? 12 : tier === 3 ? 16 : 20;
+  // 2. Hours Saved & Financial Leverage
+  // Technical teams: hours saved per developer, at the cost of professional staff. Nobody
+  // technical: about 25 hours a month for the whole business, at the cost of an office
+  // worker. Sources: docs/METHOD.md.
+  const hrsPerPerson = e === 0 ? (c.org === 'solo' ? 6 : 1) : 4;
   const hourlyRate = e === 0 ? 37 : 75;
   const totalWeeklyHrs = hrsPerPerson * teamSize;
   const { annualHrs, annualDollars } = computeRoi(c, teamSize, hourlyRate, hrsPerPerson);
@@ -420,9 +414,6 @@ function computeOutcomeScorecard(b) {
   return {
     flowScore,
     grade,
-    velMult,
-    cycleDrop,
-    reworkDrop,
     hrsPerPerson,
     teamSize,
     hourlyRate,

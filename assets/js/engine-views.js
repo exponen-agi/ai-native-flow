@@ -7,7 +7,11 @@ function pickTools(c, tier) {
       const scored = cat.options
         .map((o, i) => ({ ...o, score: o.fit(c), order: i }))
         .sort((a, b) => (b.score - a.score) || (a.order - b.order));
-      return { category: cat, best: scored[0], alternatives: scored.slice(1) };
+      const category = cat.noCode && !writesSoftware(c) ? { ...cat, ...cat.noCode } : cat;
+      const tied = cat.nameTies ? scored.filter(o => o.score === scored[0].score) : [scored[0]];
+      const names = tied.map(o => o.name);
+      const name = names.length > 1 ? names.slice(0, -1).join(', ') + ' or ' + names[names.length - 1] : names[0];
+      return { category, best: { ...tied[0], name, tied }, alternatives: scored.slice(tied.length) };
     });
 }
 
@@ -18,7 +22,7 @@ function toolNode(pick) {
     lane: cat.lane === 'collection-tools' ? 'collection' : cat.lane,
     kind: 'artifact',
     title: cat.label,
-    subtitle: 'start with ' + best.name,
+    subtitle: best.tied.length > 1 ? `pick any of ${best.tied.length} tools` : 'start with ' + best.name,
     purpose: cat.role,
     why: 'What it emits into the system: ' + cat.emits,
     options: { best, alternatives },

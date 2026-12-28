@@ -161,10 +161,13 @@ function renderNodeDetail(mount, view, id, opts = {}) {
   if (n.options) {
     const box = el('div', 'detail-block');
     box.appendChild(el('p', 'block-label', 'Start with'));
-    const best = el('p', 'pick-best');
-    best.appendChild(el('strong', null, n.options.best.name));
-    best.appendChild(document.createTextNode(' — ' + n.options.best.note));
-    box.appendChild(best);
+    if (n.options.best.tied.length > 1) box.appendChild(el('p', 'prompt-note', 'Any one of these is a good start. Try two on the same task and keep the one that suits you.'));
+    n.options.best.tied.forEach(o => {
+      const best = el('p', 'pick-best');
+      best.appendChild(el('strong', null, o.name));
+      best.appendChild(document.createTextNode(' — ' + o.note));
+      box.appendChild(best);
+    });
     if (n.options.alternatives.length) {
       box.appendChild(el('p', 'block-label', 'Or'));
       const ul = el('ul', 'pick-alts');
@@ -385,20 +388,20 @@ function renderMetrics(b) {
 
       <div class="m-card">
         <div class="m-card-top">
-          <span class="m-kpi-val">${sc.velMult}</span>
-          <span class="m-status-pill pill-vel">${sc.cycleDrop} Faster</span>
+          <span class="m-kpi-val">Less waiting</span>
+          <span class="m-status-pill pill-vel">Expected</span>
         </div>
-        <div class="m-kpi-lbl">${software ? 'Delivery Velocity Gain' : 'Faster routine work'}</div>
-        <p class="m-kpi-sub">${software ? 'Intent-to-production latency compressed from weeks to hours by eliminating manual handoff queues.' : 'Requests are picked up straight away instead of waiting for someone to be free.'}</p>
+        <div class="m-kpi-lbl">${software ? 'Faster delivery' : 'Faster routine work'}</div>
+        <p class="m-kpi-sub">${software ? 'Work spends less time waiting between steps. How much faster depends on your team, so measure it below.' : 'Requests are picked up straight away instead of waiting for someone to be free. Measure the difference below.'}</p>
       </div>
 
       <div class="m-card">
         <div class="m-card-top">
-          <span class="m-kpi-val">${sc.reworkDrop}</span>
-          <span class="m-status-pill pill-shield">${software ? 'Pre-Merge Shield' : 'Checked first'}</span>
+          <span class="m-kpi-val">Fewer fixes</span>
+          <span class="m-status-pill pill-shield">With checks</span>
         </div>
-        <div class="m-kpi-lbl">${software ? 'Defect &amp; Rework Reduction' : 'Fewer mistakes to put right'}</div>
-        <p class="m-kpi-sub">${software ? 'Automated verification harnesses and adversarial checks catch defects before they escape to customers.' : 'The AI checks its work against a written list, and a person approves it before it goes out.'}</p>
+        <div class="m-kpi-lbl">${software ? 'Fewer defects and less rework' : 'Fewer mistakes to put right'}</div>
+        <p class="m-kpi-sub">${software ? 'Automatic tests and a second review catch problems before customers see them. Without those checks, AI can add mistakes.' : 'The AI checks its work against a written list, and a person approves it before it goes out.'}</p>
       </div>
 
       <div class="m-card">

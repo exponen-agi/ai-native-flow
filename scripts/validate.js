@@ -107,6 +107,12 @@ try {
     check(!salon.index.has(id), `Code step ${id} in a plan with nobody technical`));
   check(ctx.computeOutcomeScorecard(salon).teamSize === 5, 'Team size must not come from technical headcount alone');
 
+  // 6. Solo and startup plans name several coding tools; a no-code plan gets a spreadsheet
+  const picks = bp => Object.fromEntries(bp.views.stack.picks.map(p => [p.category.id, p.best.name]));
+  const startup = ctx.buildFullBlueprint({ org: 'startup-seed', stage: 'startup', journey: 'product-fit', industry: 'software', domain: 'saas', goal: 'ship-faster', engineers: 'small', budget: 'to2k', constraints: ['regulated'] });
+  check(picks(startup)['agent-ide'] === 'OpenAI Codex, Claude Code, Replit or Antigravity', 'Coding tools must be named together: ' + picks(startup)['agent-ide']);
+  check(picks(salon).warehouse === 'A shared spreadsheet', 'No-code plan needs a simple data store');
+
   console.log('[PASS] Blueprint engine, measurement, value simulator and risk simulations passed.');
 } catch (err) {
   console.error('[ERROR] Engine validation failed:', err);
