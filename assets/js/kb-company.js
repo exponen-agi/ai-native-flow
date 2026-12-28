@@ -490,10 +490,10 @@ const TOOL_CATEGORIES = [
     collection: 'col-api',
     when: c => writesSoftware(c),
     options: [
-      { name: 'Grok Build (formerly Cursor)', note: 'A code editor with a built-in agent, good for small teams who like to watch and steer each change. Now sold as part of the Grok plans. It still works with models from other vendors, but those are billed separately', fit: c => (['solo', 'startup'].includes(c.stage) ? 3 : 1) },
+      { name: 'Grok Build (formerly Cursor)', note: 'A code editor with a built-in agent, good for small teams who like to watch and steer each change. Now sold as part of the Grok plans. It still works with models from other vendors, but those are billed separately', fit: c => 1 },
       { name: 'Claude Code', note: 'Terminal and CI agent, hooks and skills for policy as code', fit: c => (['growth', 'smb'].includes(c.stage) ? 3 : 2) },
       { name: 'GitHub Copilot', note: 'Where procurement and code already live with GitHub or Microsoft', fit: c => (c.stage === 'enterprise' ? 3 : 1) },
-      { name: 'OpenAI Codex', note: 'Terminal and cloud agent from another model family', fit: c => 2 },
+      { name: 'OpenAI Codex', note: 'Terminal and cloud agent from another model family', fit: c => (['solo', 'startup'].includes(c.stage) ? 3 : 2) },
       { name: 'Antigravity CLI', note: 'Google\'s terminal agent. It replaced the free Gemini CLI for individual users in June 2026, and suits teams already on Google Cloud', fit: c => 1 },
       { name: 'OpenCode', note: 'Open source, model-agnostic, self-hostable', fit: c => (has(c, 'regulated') ? 3 : 0) },
       { name: 'Antigravity', note: 'Google\'s agent-first code editor, newer and moving fast', fit: c => 1 }

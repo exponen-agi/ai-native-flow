@@ -136,3 +136,8 @@ Reviewed, not changed:
 - Jules shuts down on 31 Dec and Zapier Agents is now "AI by Zapier" (secondary source). The app names neither.
 - Forward-deployed engineering: nothing new from a primary source, and the app names no such services.
 - TubeAlfred: one search for this month's videos found courses and opinion, no primary evidence. No transcripts used.
+
+## 2026-12 (owner decisions, 28 Dec)
+
+- Grok Build is no longer the first pick for solo and startup businesses. It stays in the list as an alternative. OpenAI Codex now comes first there. Lowering Grok Build alone would have put Claude Code first for every size except enterprise, and no single vendor may be the default everywhere.
+- PostHog: ranking and note stay as they are after the December attack.
